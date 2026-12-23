@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gloriousbeautysalon.vercel.app/sitemap.xml
+Sitemap: https://www.gloriousbeautysalon.in/sitemap.xml
