@@ -4,6 +4,12 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "gloriousbeautysalon\\.vercel\\.app" }],
+      "destination": "https://www.gloriousbeautysalon.in/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "gloriousbeautysalon\\.vercel\\.app" }],
       "destination": "https://www.gloriousbeautysalon.in/:path*",
