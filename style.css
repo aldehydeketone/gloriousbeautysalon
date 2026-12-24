@@ -3809,6 +3809,12 @@ p {
   .accordion-item--wide {
     grid-column: 1 / -1;
   }
+
+  .category-bar-inner {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    justify-content: center;
+  }
 }
 
 /* Waxing 3-Column Pricing Table */
