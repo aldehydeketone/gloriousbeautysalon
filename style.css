@@ -3805,6 +3805,113 @@ p {
   .accordion-body {
     padding: 20px 30px 30px;
   }
+
+  .accordion-item--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Waxing 3-Column Pricing Table */
+.waxing-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.waxing-price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+}
+
+.waxing-price-table thead th {
+  padding: 14px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent);
+  border-bottom: 1px solid rgba(244, 143, 177, 0.25);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.waxing-price-table thead th:first-child {
+  text-align: left;
+  color: var(--text);
+}
+
+.waxing-price-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.waxing-price-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.waxing-price-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom-color: rgba(244, 143, 177, 0.3);
+}
+
+.waxing-service-name {
+  padding: 16px 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 1.05rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.waxing-price-table tbody tr:hover .waxing-service-name {
+  color: #fff;
+}
+
+.waxing-price {
+  padding: 16px 12px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--accent);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.waxing-unavailable {
+  color: var(--text-muted);
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+[data-theme="light"] .waxing-price-table thead th {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .waxing-price-table tbody tr {
+  border-bottom-color: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .waxing-price-table tbody tr:hover {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+[data-theme="light"] .waxing-price-table tbody tr:hover .waxing-service-name {
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .waxing-price-table thead th {
+    padding: 10px 8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.4px;
+    white-space: normal;
+  }
+
+  .waxing-service-name,
+  .waxing-price {
+    padding: 12px 8px;
+    font-size: 0.92rem;
+  }
 }
 
 .nav-btn {
