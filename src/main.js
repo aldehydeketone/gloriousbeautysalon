@@ -157,9 +157,124 @@ if (prevBtn && nextBtn && reviewsWrapper) {
 // ============================================================
 document.querySelectorAll('.accordion-header').forEach(acc => {
   acc.addEventListener('click', () => {
-    acc.parentElement.classList.toggle('active');
+    const item = acc.parentElement;
+    const isActive = item.classList.toggle('active');
+    acc.setAttribute('aria-expanded', isActive ? 'true' : 'false');
   });
 });
+
+// ============================================================
+// STICKY CATEGORY BAR (Pricing Page)
+// ============================================================
+const categoryBar = document.querySelector('.category-bar');
+const categoryBarInner = document.querySelector('.category-bar-inner');
+const categoryBtns = document.querySelectorAll('.category-btn');
+
+if (categoryBar && categoryBarInner && categoryBtns.length) {
+  let manualLockTimer = null;
+
+  const setActiveCategory = (targetId) => {
+    categoryBtns.forEach(btn => {
+      const isMatch = btn.dataset.target === targetId;
+      btn.classList.toggle('active', isMatch);
+      if (isMatch) {
+        const scrollLeft = btn.offsetLeft - (categoryBarInner.clientWidth - btn.offsetWidth) / 2;
+        categoryBarInner.scrollTo({ left: Math.max(0, scrollLeft), behavior: 'smooth' });
+      }
+    });
+  };
+
+  categoryBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.target;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      // Prevent scroll-spy from overriding clicked button during smooth scroll
+      clearTimeout(manualLockTimer);
+      manualLockTimer = setTimeout(() => { manualLockTimer = null; }, 800);
+
+      // 1. Open accordion first so layout/height is ready
+      targetEl.classList.add('active');
+      const headerBtn = targetEl.querySelector('.accordion-header');
+      if (headerBtn) headerBtn.setAttribute('aria-expanded', 'true');
+
+      setActiveCategory(targetId);
+
+      // 2. Scroll after layout update so heading clears fixed header + sticky bar
+      requestAnimationFrame(() => {
+        const headerEl = document.querySelector('.header');
+        const headerH = headerEl ? headerEl.getBoundingClientRect().height : 90;
+        const barH = categoryBar.getBoundingClientRect().height;
+        const top = targetEl.getBoundingClientRect().top + window.scrollY - headerH - barH - 12;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      });
+    });
+  });
+
+  // Highlight active category on scroll
+  const categoryItems = Array.from(categoryBtns)
+    .map(btn => document.getElementById(btn.dataset.target))
+    .filter(Boolean);
+
+  let scrollTicking = false;
+  window.addEventListener('scroll', () => {
+    if (manualLockTimer || scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      const headerEl = document.querySelector('.header');
+      const headerH = headerEl ? headerEl.getBoundingClientRect().height : 90;
+      const barH = categoryBar.getBoundingClientRect().height;
+      const threshold = headerH + barH + 30;
+
+      let currentId = categoryItems[0]?.id;
+      let bestTop = -Infinity;
+      for (const item of categoryItems) {
+        const top = item.getBoundingClientRect().top;
+        if (top <= threshold && top > bestTop + 8) {
+          bestTop = top;
+          currentId = item.id;
+        }
+      }
+      if (currentId) {
+        setActiveCategory(currentId);
+      }
+      scrollTicking = false;
+    });
+  }, { passive: true });
+
+  // Open target accordion and scroll cleanly when navigated via hash link (e.g. pricing.html#cat-waxing)
+  const openCategoryFromHash = () => {
+    const hash = window.location.hash ? window.location.hash.slice(1) : '';
+    if (!hash) return;
+    const targetEl = document.getElementById(hash);
+    if (!targetEl || !targetEl.classList.contains('accordion-item')) return;
+
+    clearTimeout(manualLockTimer);
+    manualLockTimer = setTimeout(() => { manualLockTimer = null; }, 900);
+
+    targetEl.classList.add('active');
+    targetEl.classList.add('visible');
+    const headerBtn = targetEl.querySelector('.accordion-header');
+    if (headerBtn) headerBtn.setAttribute('aria-expanded', 'true');
+
+    setActiveCategory(hash);
+
+    setTimeout(() => {
+      const headerEl = document.querySelector('.header');
+      const headerH = headerEl ? headerEl.getBoundingClientRect().height : 90;
+      const barH = categoryBar.getBoundingClientRect().height;
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - headerH - barH - 12;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }, 80);
+  };
+
+  if (window.location.hash) {
+    if (document.readyState === 'complete') openCategoryFromHash();
+    else window.addEventListener('load', openCategoryFromHash, { once: true });
+  }
+  window.addEventListener('hashchange', openCategoryFromHash);
+}
 
 
 // ============================================================

@@ -3914,6 +3914,320 @@ p {
   }
 }
 
+/* ===== MOBILE BOTTOM BAR: 4-BUTTON MENU & 320px FIT ===== */
+.sticky-menu {
+  color: var(--text-muted);
+  border-right: 1px solid var(--glass-border);
+}
+
+.sticky-menu:hover,
+.sticky-menu:active {
+  background: rgba(244, 143, 177, 0.08);
+  color: var(--accent);
+}
+
+[data-theme="light"] .sticky-menu {
+  color: #555;
+}
+
+@media (max-width: 420px) {
+  .sticky-action {
+    padding: 8px 2px;
+    font-size: 0.62rem;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .sticky-action svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+/* ===== STICKY CATEGORY BAR (Pricing Page) ===== */
+.category-bar {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 900;
+  background: var(--bg);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 12px 0;
+  margin-bottom: 28px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+[data-theme="light"] .category-bar {
+  background: rgba(245, 245, 247, 0.95);
+}
+
+.category-bar-inner {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 4px;
+}
+
+.category-bar-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.category-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 143, 177, 0.25);
+  background: var(--glass);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.category-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.category-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #111;
+  font-weight: 600;
+}
+
+[data-theme="light"] .category-btn {
+  border-color: rgba(0, 0, 0, 0.1);
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .category-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+[data-theme="light"] .category-btn.active {
+  color: #fff;
+}
+
+.pricing-container .accordion-item {
+  scroll-margin-top: calc(var(--header-height) + 74px);
+}
+
+@media (max-width: 768px) {
+  .pricing-menu {
+    padding-bottom: 100px;
+  }
+
+  .pricing-page .floating-whatsapp {
+    display: none;
+  }
+
+  .pricing-page .page-header .btn-whatsapp {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    padding: 12px 18px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Allow position: sticky on pricing page without horizontal overflow */
+html:has(.pricing-page),
+body.pricing-page {
+  overflow-x: clip !important;
+}
+
+/* ===== OUR SERVICES: VIEW PRICES LINK & UNIFORM MOBILE HEIGHT ===== */
+.service-price-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.service-price-link:hover {
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .services-grid {
+    grid-auto-rows: 1fr;
+  }
+
+  .service-card {
+    padding: 24px 20px;
+    justify-content: flex-start;
+  }
+
+  .service-buttons {
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .service-price-badge {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}
+
+/* ===== PRICING PAGE MOBILE OPTIMIZATION (320px / 375px) ===== */
+@media (max-width: 768px) {
+  .category-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.875rem; /* 14px */
+    padding: 8px 16px;
+  }
+
+  .pricing-container {
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .accordion-header {
+    padding: 14px 16px;
+    min-height: 48px;
+    font-size: 1.05rem;
+  }
+
+  .accordion-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .accordion-body {
+    padding: 4px 14px 14px;
+  }
+
+  .price-list li {
+    padding: 10px 0;
+    gap: 10px;
+  }
+
+  .service-divider {
+    display: none;
+  }
+
+  .service-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.9375rem; /* 15px */
+    line-height: 1.35;
+    overflow-wrap: break-word;
+  }
+
+  .service-price-booking {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .service-price {
+    font-size: 0.9375rem; /* 15px */
+    white-space: nowrap;
+    min-width: auto;
+  }
+
+  .service-book-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .pricing-container .accordion-item {
+    scroll-margin-top: calc(var(--header-height) + 78px);
+  }
+}
+
+/* Waxing 3-type stacked cards on mobile (no horizontal scroll at 320px) */
+@media (max-width: 600px) {
+  .waxing-table-wrapper {
+    overflow-x: visible;
+  }
+
+  .waxing-price-table,
+  .waxing-price-table tbody,
+  .waxing-price-table tr,
+  .waxing-price-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .waxing-price-table thead {
+    display: none;
+  }
+
+  .waxing-price-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  [data-theme="light"] .waxing-price-table tbody tr {
+    border-bottom-color: rgba(0, 0, 0, 0.08);
+  }
+
+  .waxing-price-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .waxing-service-name {
+    grid-column: 1 / -1;
+    padding: 0 0 4px 0;
+    font-size: 0.9375rem; /* 15px */
+    white-space: normal;
+  }
+
+  .waxing-price {
+    padding: 6px 4px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    font-size: 0.875rem; /* 14px */
+    white-space: nowrap;
+  }
+
+  [data-theme="light"] .waxing-price {
+    background: rgba(0, 0, 0, 0.025);
+    border-color: rgba(0, 0, 0, 0.06);
+  }
+
+  .waxing-price::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+
+  .waxing-unavailable {
+    opacity: 0.75;
+  }
+}
+
 .nav-btn {
   flex-shrink: 0;
 }
