@@ -1,28 +1,32 @@
 # Glorious Beauty Salon Website
 
-A modern, minimal, and premium website for a ladies-only beauty salon.
+Responsive website for Glorious Beauty Salon, built with Vite and vanilla JavaScript.
 
-## Features
-- **Premium Design**: Clean aesthetics with glassmorphism effects and soft color palette.
-- **Responsive**: Fully responsive design with a mobile-friendly navigation menu.
-- **Animations**: Smooth scroll effects and entry animations.
-- **Tech Stack**: Built with Vite and Vanilla JavaScript for high performance.
+## Project layout
 
-## How to Run
+- `index.html` — homepage entry page
+- `pricing.html` — pricing page
+- `404.html` — custom not found page
+- `src/` — JavaScript and the site's stylesheet
+- `public/` — images, favicon, `robots.txt`, and `sitemap.xml`; Vite copies these files to the published site root
+- `vercel.json` — Vercel redirects and security headers
+- `vite.config.js` — multi-page build configuration
+- `package.json` — project scripts and dependencies
 
-1.  **Install Dependencies**:
-    ```bash
-    npm install
-    ```
+The HTML files stay in the repository root because they map directly to the public homepage, `/pricing.html`, and Vercel's 404 page.
 
-2.  **Start Development Server**:
-    ```bash
-    npm run dev
-    ```
+## Local development
 
-3.  **Open in Browser**:
-    Visit the URL shown in the terminal (usually `http://localhost:5173/`).
+```bash
+npm ci
+npm run dev
+```
 
-## Customization
-- **Colors**: Edit CSS variables in `src/style.css` (e.g., `--accent`, `--secondary`).
-- **Content**: Update `index.html` with real text and images.
+## Production build and preview
+
+```bash
+npm run build
+npm run preview
+```
+
+Edit page content in the HTML files, styling in `src/style.css`, and shared browser behavior in `src/main.js`.
