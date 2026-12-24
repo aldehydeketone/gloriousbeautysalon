@@ -4,16 +4,15 @@ Responsive website for Glorious Beauty Salon, built with Vite and vanilla JavaSc
 
 ## Project layout
 
-- `index.html` — homepage entry page
-- `pricing.html` — pricing page
-- `404.html` — custom not found page
-- `src/` — JavaScript and the site's stylesheet
-- `public/` — images, favicon, `robots.txt`, and `sitemap.xml`; Vite copies these files to the published site root
+- `src/pages/` — homepage, pricing page, and custom 404 page
+- `src/` — shared browser JavaScript and stylesheet
+- `public/` — images, favicon, `robots.txt`, and `sitemap.xml`; Vite copies these to the published site root
+- `package.json` and `package-lock.json` — scripts and dependencies
+- `vite.config.js` — multi-page source and build configuration
 - `vercel.json` — Vercel redirects and security headers
-- `vite.config.js` — multi-page build configuration
-- `package.json` — project scripts and dependencies
+- `README.md` — project notes
 
-The HTML files stay in the repository root because they map directly to the public homepage, `/pricing.html`, and Vercel's 404 page.
+The page sources live in `src/pages/`, while Vite builds them to the site root so the public URLs remain `/`, `/pricing.html`, and Vercel's `/404.html`.
 
 ## Local development
 
@@ -29,4 +28,4 @@ npm run build
 npm run preview
 ```
 
-Edit page content in the HTML files, styling in `src/style.css`, and shared browser behavior in `src/main.js`.
+Edit page content in `src/pages/`, styling in `src/style.css`, and shared browser behavior in `src/main.js`.
