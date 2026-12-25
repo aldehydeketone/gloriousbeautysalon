@@ -3038,6 +3038,17 @@ p {
   margin-bottom: 36px;
 }
 
+.lux-intro {
+  max-width: 500px;
+  margin: -18px 0 28px;
+  color: #c4b8c9;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: 0.2px;
+}
+
 .lux-cta-group {
   display: flex;
   flex-direction: column;
@@ -3145,6 +3156,17 @@ p {
   text-align: center;
   position: relative;
   z-index: 2;
+}
+
+.lux-card-image {
+  display: block;
+  flex: 0 0 auto;
+  width: calc(100% + 64px);
+  height: 230px;
+  margin: -44px -32px 22px;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: 23px 23px 0 0;
 }
 
 /* Icon wrapper with pink radial glow */
@@ -3412,6 +3434,7 @@ p {
   }
   .lux-heading { font-size: clamp(2rem, 8vw, 2.8rem); }
   .lux-main-card { width: 85%; max-width: 280px; min-height: 360px; padding: 36px 20px; }
+  .lux-card-image { width: calc(100% + 40px); margin: -36px -20px 20px; height: 205px; }
   .lux-btn-book, .lux-btn-wa, .lux-btn-call { font-size: 0.76rem; padding: 13px 20px; }
   .lux-right { height: 460px; }
   .lux-stat-rating { right: -12px; top: -16px; min-width: 140px; }
